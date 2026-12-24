@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#b8e09c" />
+    <title>Bloom Burst</title>
+    <meta name="description" content="Water the buds, set off chain reactions of bursting flowers and clear the garden." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <section id="game" class="screen">
+      <header class="topbar">
+        <button type="button" class="icon" id="btn-menu" aria-label="Gardens">☰</button>
+        <div class="mid">
+          <p id="g-title" class="g-title"></p>
+          <div id="drops" class="drops" aria-live="polite"></div>
+        </div>
+        <div class="right">
+          <button type="button" class="icon" id="btn-mute" aria-label="Mute">🔊</button>
+          <button type="button" class="icon" id="btn-pause" aria-label="Pause">❚❚</button>
+        </div>
+      </header>
+      <canvas id="cv" aria-label="Garden. Tap a bud to water it."></canvas>
+      <footer class="tools" id="tools">
+        <button type="button" class="tool" id="btn-undo">↶ Undo</button>
+        <p id="g-info" class="g-info"></p>
+        <button type="button" class="tool" id="btn-restart">↻ Restart</button>
+      </footer>
+    </section>
+
+    <section id="start" class="overlay">
+      <div class="card">
+        <div class="logo" aria-hidden="true">🌸</div>
+        <h1>Bloom Burst</h1>
+        <p class="lede">Every drop of water adds a petal. Four petals and <b>pop</b>, the flower bursts and flings petals at its neighbours. Set off a chain reaction and clear the whole garden.</p>
+        <button type="button" class="btn main" id="btn-puzzles">Puzzle gardens</button>
+        <button type="button" class="btn" id="btn-endless">Endless garden <span id="endless-best" class="tag"></span></button>
+        <button type="button" class="btn ghost" id="btn-how">How to play</button>
+      </div>
+    </section>
+
+    <section id="how" class="overlay" hidden>
+      <div class="card left">
+        <h2>How to play</h2>
+        <ol class="how">
+          <li><b>Tap a bud</b> to water it. It grows one petal.</li>
+          <li><b>Four petals = burst!</b> The flower pops and sends a petal flying up, down, left and right.</li>
+          <li>Each flying petal lands on the <b>first bud</b> in its path and adds a petal there, which can make that one burst too.</li>
+          <li>Petals fly over empty soil and gaps, but <b>stones</b> block them.</li>
+          <li><b>Puzzle gardens:</b> clear every bud before your water runs out. Match the gardener's best for 3 stars.</li>
+          <li><b>Endless garden:</b> big chains earn extra drops. Clear a garden for a bonus and a fresh one. How long can you keep going?</li>
+        </ol>
+        <button type="button" class="btn main" data-close>Let's grow</button>
+      </div>
+    </section>
+
+    <section id="levels" class="overlay scroll" hidden>
+      <div class="sheet">
+        <header class="sheet-head"><h2>Puzzle gardens</h2><button type="button" class="btn small" data-close>Close</button></header>
+        <p class="sub" id="lv-count"></p>
+        <div class="lv-grid" id="lv-grid"></div>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay" hidden>
+      <div class="card">
+        <h2>Paused</h2>
+        <button type="button" class="btn main" id="btn-resume">Resume</button>
+        <button type="button" class="btn" id="btn-p-restart">Restart</button>
+        <button type="button" class="btn" id="btn-p-menu">Main menu</button>
+        <button type="button" class="btn ghost" id="btn-p-how">How to play</button>
+      </div>
+    </section>
+
+    <section id="end" class="overlay" hidden>
+      <div class="card">
+        <div class="logo" id="e-icon" aria-hidden="true">🌼</div>
+        <h2 id="e-title"></h2>
+        <div class="rating" id="e-stars"></div>
+        <p class="lede" id="e-text"></p>
+        <div class="stats" id="e-stats"></div>
+        <button type="button" class="btn main" id="btn-e-main"></button>
+        <div class="row">
+          <button type="button" class="btn" id="btn-e-alt"></button>
+          <button type="button" class="btn" id="btn-e-menu">Menu</button>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
